@@ -87,11 +87,18 @@ header .menu ul{position:absolute;left:0;top:30px;margin:0;padding:6px 0;list-st
 header .menu li a{display:block;padding:7px 16px;color:var(--ink);text-decoration:none}header .menu li a.on{color:var(--accent);font-weight:700}
 header .hr a.btn.dl{color:#fff;padding:6px 16px;font-size:15px;border-radius:4px}:root[data-theme=dark] header .hr a.btn.dl{color:#1b1916}
 header .lang ul{left:0;right:auto}
-@media(max-width:860px){header .hd{grid-template-columns:1fr;height:auto;padding:8px 0;gap:6px}header .logo{justify-content:center;order:-1}
-header .hl,header .hr{justify-content:center;gap:10px}header .hl a,header .hr>a,header .menu summary{font-size:14px}}
+.mnav{display:none}
+@media(min-width:861px) and (max-width:1180px){header .hl,header .hr{gap:10px}header .hl a,header .hr>a{font-size:14px}header .logo img{height:64px}}
+@media(max-width:860px){header{position:static}header .hd{grid-template-columns:minmax(0,1fr) auto auto;height:auto;padding:8px 12px 4px;gap:8px}
+header .logo{order:-1;justify-content:flex-start;min-width:0}header .logo img{height:auto;max-height:44px;max-width:100%}
+header .hl{gap:8px;flex-wrap:nowrap}header .hl>a,header .hl>.mode,header .hr>a:not(.dl){display:none}header .lang ul{left:auto;right:0}
+header .lang summary{padding:4px 8px}header .hr a.btn.dl{padding:5px 12px}
+.mnav{display:flex;flex-wrap:nowrap;margin:0;align-items:center;gap:10px;padding:4px 12px 10px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.mnav::-webkit-scrollbar{display:none}.mnav a{color:var(--dim);text-decoration:none;font-size:14.5px;flex:0 0 auto}
+.mnav a.on{color:var(--accent);font-weight:700}.mnav .mode{flex:0 0 auto;width:30px;height:30px;margin-left:auto}}
 .page{padding:28px 0 60px}.page h1{font-size:28px;margin:0 0 18px}
 .page h1,.page h2,.page h3,.page p,.page li,.toc,.toc a{text-align:left}
-.side{display:grid;grid-template-columns:220px 1fr;gap:28px}.toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:116px;align-self:start}
+.side{display:grid;grid-template-columns:220px 1fr;gap:28px}.toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:116px;align-self:start;margin-left:0}
 .toc a{padding:7px 10px;border-radius:4px;color:var(--ink);text-decoration:none}.toc a:hover{background:var(--panel)}
 .sec{display:none;padding:0}.anc{position:absolute;top:0;left:0}.secs{min-height:70vh}.sec1{padding:0}
 .secs h2,.sec1 h2{font-size:22px;margin:0 0 12px}.secs ul,.sec1 ul{padding-left:20px}.secs li{margin:3px 0}
@@ -104,14 +111,15 @@ figure.cap{margin:12px 0}figure.cap img{max-width:360px;width:100%;border:1px so
 .home li a{text-decoration:none;color:var(--ink)}.home li b{display:block;font-size:18px;margin-bottom:4px;color:var(--accent)}
 .home p{text-align:left;max-width:760px;margin-left:auto;margin-right:auto}.home figure.cap{text-align:center}
 .hero p{margin-bottom:22px}
-@media(max-width:860px){.side{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:860px){.page{padding-top:16px}.page h1{font-size:24px}.side{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap;margin-left:0}}
 </style></head><body>
 <header><div class="wrap hd">
 <div class="hl"><button class="mode" type="button" title="화면색" aria-label="화면색" onclick="var r=document.documentElement,t=r.getAttribute('data-theme')=='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('hagah_theme',t)}catch(e){}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="11" height="11" fill="currentColor"/><rect x="6" y="6" width="11" height="11" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <details class="lang"><summary>Español &#9662;</summary><ul><li><a href="../../policy/">한국어</a></li><li><a href="../../en/policy/">English</a></li><li><a href="../../zh/policy/">中文(简体)</a></li><li><a href="../../zht/policy/">中文(繁體)</a></li><li><a href="../../ja/policy/">日本語</a></li><li><a href="../../de/policy/">Deutsch</a></li><li><a href="../../fr/policy/">Français</a></li><li><a href="../../es/policy/" class="on">Español</a></li><li><a href="../../ar/policy/">العربية</a></li><li><a href="../../ru/policy/">Русский</a></li><li><a href="../../pt/policy/">Português</a></li></ul></details>
 <a href="../policy/" class="on">운영정책</a><a href="../news/">최근소식</a><a href="../">앱소개</a></div>
 <a class="logo" href="../../es/"><img src="../../a/logo.png" alt="Asah Dabar"></a>
-<div class="hr"><a href="../phone/">모바일 폰</a><a href="../use/">활용사례</a><a href="../download/" class="btn dl">다운로드</a></div>
-</div></header>
+<div class="hr"><a href="../phone/">모바일 폰</a><a href="../use/">활용사례</a><a href="../help/">도움말</a><a href="../download/" class="btn dl">다운로드</a></div>
+</div><nav class="mnav"><a href="../">앱소개</a><a href="../phone/">모바일 폰</a><a href="../use/">활용사례</a><a href="../help/">도움말</a><a href="../news/">최근소식</a><a href="../policy/" class="on">운영정책</a><button class="mode" type="button" title="화면색" aria-label="화면색" onclick="var r=document.documentElement,t=r.getAttribute('data-theme')=='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('hagah_theme',t)}catch(e){}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="11" height="11" fill="currentColor"/><rect x="6" y="6" width="11" height="11" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/></svg></button></nav></header>
+<script>(function(){var n=document.querySelector('.mnav'),a=n&&n.querySelector('a.on');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 <div class="page"><div class="wrap"><h1>운영정책</h1></div></div>
 </body></html>
